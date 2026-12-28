@@ -1,77 +1,21 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10243a">
-<title>Adsmanager | Your Advertising. Your Control.</title>
-<style>
-:root{--navy:#10243a;--green:#23845d;--ink:#172635;--muted:#667789;--line:#e3e9ee}
-*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:var(--ink);font-family:Arial,sans-serif}
-header{background:var(--navy);color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:22px;font-weight:800}.brand span{color:#75c49b}header a{color:white;text-decoration:none;font-size:14px}
-main{max-width:1100px;margin:auto;padding:28px 5% 55px}
-.hero{border-radius:20px;padding:45px 30px;color:white;background:linear-gradient(110deg,#10243af2,#16434cd9),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1500&q=80') center/cover}
-.eyebrow{color:#a9dec1;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.07;margin:13px 0}.hero p{max-width:570px;color:#e0e9ed;line-height:1.6}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-button{border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}
-.primary{background:var(--green);color:white}.secondary{background:white;color:var(--navy)}.outline{background:white;border:1px solid var(--line);color:var(--navy)}
-.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:20px}
-.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 24px #10243a0a}
-.muted{color:var(--muted);font-size:14px;line-height:1.6}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.feature{background:#f8fafb;border:1px solid var(--line);padding:14px;border-radius:11px}
-.feature b{display:block;margin-bottom:6px}.feature small{color:var(--muted);line-height:1.5}
-.price{display:flex;justify-content:space-between;padding:13px;border:1px solid var(--line);border-radius:9px;margin-top:9px;font-size:14px}
-.form-wrap{max-width:460px;margin:25px auto}.hidden{display:none!important}
-.tabs{display:flex;background:#eef2f4;padding:4px;border-radius:9px;margin:18px 0}
-.tabs button{flex:1;background:transparent;color:var(--muted)}.tabs button.active{background:white;color:var(--navy)}
-label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
-input{width:100%;padding:13px;border:1px solid #d7e0e6;border-radius:9px;font-size:15px}
-.password-wrap{display:flex;gap:8px;align-items:stretch}
-.password-wrap input{flex:1;min-width:0}
-.password-toggle{background:#eef3f5;border:1px solid #d7e0e6;color:var(--navy);padding:0 15px;min-width:76px}
-.password-toggle:focus-visible,button:focus-visible{outline:3px solid #8ccba8;outline-offset:2px}
-.notice{margin-top:14px;padding:12px;background:#eaf4ef;border:1px solid #cfe5d8;border-radius:9px;color:#24583f;font-size:13px;line-height:1.5}
-footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
-@media(max-width:720px){.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero{padding:34px 22px}}
-</style>
-</head>
-<body>
-<header><div class="brand">Ads<span>manager</span></div><a href="https://t.me/Clarauk" target="_blank" rel="noopener">Contact support ↗</a></header>
-<main>
-<section id="home">
-<div class="hero"><div class="eyebrow">Professional advertising management</div><h1>Your Advertising.<br>Your Control.</h1>
-<p>Plan your campaign, choose how long it runs and manage your advertising from one clear, convenient dashboard.</p>
-<div class="actions"><button class="primary" onclick="showAuth('register')">Create an account</button><button class="secondary" onclick="showAuth('login')">Sign in</button></div></div>
-<div class="grid">
-<section class="panel"><h2>A simpler way to manage campaigns</h2><p class="muted">Adsmanager is being built to help customers prepare advertising campaigns, submit campaign details and follow their campaign status in one place.</p>
-<div class="features"><div class="feature"><b>Campaign setup</b><small>Add campaign details and creative assets.</small></div><div class="feature"><b>Clear pricing</b><small>Choose a campaign duration before payment.</small></div><div class="feature"><b>Status updates</b><small>Follow your campaign from your dashboard.</small></div></div></section>
-<aside class="panel"><h2>Campaign packages</h2><p class="muted">Choose a duration that suits your campaign.</p>
-<div class="price"><span>1 day</span><b>₦5,000</b></div><div class="price"><span>2 days</span><b>₦7,000</b></div><div class="price"><span>3 days</span><b>₦10,000</b></div><div class="price"><span>7 days</span><b>₦15,000</b></div></aside>
-</div></section>
-<section id="auth" class="form-wrap hidden"><div class="panel">
-<button class="outline" onclick="showHome()">← Back</button><h2 id="authTitle">Create your account</h2><p class="muted">Access your Adsmanager campaign workspace.</p>
-<div class="tabs"><button id="registerTab" class="active" onclick="showAuth('register')">Register</button><button id="loginTab" onclick="showAuth('login')">Sign in</button></div>
-<form id="authForm">
-<div id="nameField"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Enter your full name"></div>
-<label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-<label for="password">Password</label>
-<div class="password-wrap"><input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required>
-<button type="button" id="togglePassword" class="password-toggle" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">Show</button></div>
-<button class="primary" id="submitAuth" type="submit" style="width:100%;margin-top:20px">Create account</button>
-<div class="notice">Initial interface only: live registration and login will be enabled after secure Supabase setup.</div>
-</form></div></section>
-</main><footer>© 2026 Adsmanager. Professional advertising management.</footer>
-<script>
-const home=document.getElementById('home'),auth=document.getElementById('auth');
-const authTitle=document.getElementById('authTitle'),nameField=document.getElementById('nameField');
-const fullName=document.getElementById('fullName'),password=document.getElementById('password');
-const submitAuth=document.getElementById('submitAuth'),registerTab=document.getElementById('registerTab'),loginTab=document.getElementById('loginTab');
-const togglePassword=document.getElementById('togglePassword');
-function showAuth(mode){home.classList.add('hidden');auth.classList.remove('hidden');const register=mode==='register';authTitle.textContent=register?'Create your account':'Welcome back';nameField.classList.toggle('hidden',!register);fullName.required=register;password.autocomplete=register?'new-password':'current-password';submitAuth.textContent=register?'Create account':'Sign in';registerTab.classList.toggle('active',register);loginTab.classList.toggle('active',!register);password.type='password';togglePassword.textContent='Show';togglePassword.setAttribute('aria-label','Show password');togglePassword.setAttribute('aria-pressed','false');window.scrollTo(0,0)}
-function showHome(){auth.classList.add('hidden');home.classList.remove('hidden');window.scrollTo(0,0)}
-function togglePasswordVisibility(){const visible=password.type==='password';password.type=visible?'text':'password';togglePassword.textContent=visible?'Hide':'Show';togglePassword.setAttribute('aria-label',visible?'Hide password':'Show password');togglePassword.setAttribute('aria-pressed',String(visible))}
-document.getElementById('authForm').addEventListener('submit',e=>{e.preventDefault();alert('The interface is ready. Live login and registration will be enabled after Supabase is connected.')});
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adsmanager</title><style>
+:root{--n:#10243a;--g:#23845d;--m:#667789;--l:#e3e9ee}*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#172635;font-family:Arial,sans-serif}header{background:var(--n);color:white;padding:17px 5%;display:flex;justify-content:space-between}.brand{font-size:22px;font-weight:bold}.brand span{color:#75c49b}a{color:inherit}header a{text-decoration:none}main{max-width:1050px;margin:auto;padding:28px 5%}.hero{padding:42px 28px;border-radius:18px;color:white;background:linear-gradient(110deg,#10243af2,#16434cd9),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80') center/cover}.eyebrow{color:#a9dec1;font-size:12px;font-weight:bold;letter-spacing:1px}h1{font-size:clamp(34px,6vw,50px);margin:12px 0}.hero p,.muted{line-height:1.6;color:#e1e9ed}.muted{color:var(--m);font-size:14px}button{border:0;border-radius:9px;padding:13px 18px;font-weight:bold;cursor:pointer}.primary{background:var(--g);color:white}.secondary,.outline{background:white;color:var(--n)}.outline{border:1px solid var(--l)}.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:18px}.panel{background:white;border:1px solid var(--l);border-radius:15px;padding:21px}.price{display:flex;justify-content:space-between;border:1px solid var(--l);border-radius:9px;padding:12px;margin-top:8px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.feature{background:#f8fafb;border:1px solid var(--l);border-radius:9px;padding:12px}.feature small{color:var(--m)}.form-wrap{max-width:460px;margin:24px auto}.hidden{display:none!important}.tabs{display:flex;background:#eef2f4;padding:4px;border-radius:9px;margin:17px 0}.tabs button{flex:1;background:transparent;color:var(--m)}.tabs .active{background:white;color:var(--n)}label{display:block;font-size:13px;font-weight:bold;margin:13px 0 6px}input{width:100%;padding:13px;border:1px solid #d7e0e6;border-radius:9px;font-size:15px}.pw{display:flex;gap:7px}.pw input{flex:1;min-width:0}.pw button{background:#eef3f5;border:1px solid #d7e0e6;color:var(--n)}.notice,.msg{padding:12px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:13px}.notice{background:#eaf4ef;color:#24583f}.msg.error{background:#fff0ef;color:#9c2f27}.msg.success{background:#eaf4ef;color:#24583f}footer{text-align:center;color:var(--m);padding:24px;font-size:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}}
+</style></head><body><header><div class="brand">Ads<span>manager</span></div><a href="https://t.me/Clarauk" target="_blank" rel="noopener">Contact support ↗</a></header><main>
+<section id="home"><div class="hero"><div class="eyebrow">PROFESSIONAL ADVERTISING MANAGEMENT</div><h1>Your Advertising.<br>Your Control.</h1><p>Plan your campaign, choose its duration and manage your advertising in one place.</p><div class="actions"><button class="primary" onclick="showAuth('register')">Create an account</button><button class="secondary" onclick="showAuth('login')">Sign in</button></div></div>
+<div class="grid"><section class="panel"><h2>A simpler way to manage campaigns</h2><p class="muted">Prepare advertising campaigns, submit campaign details and follow campaign status in one place.</p><div class="features"><div class="feature"><b>Campaign setup</b><br><small>Add campaign details and creative assets.</small></div><div class="feature"><b>Clear pricing</b><br><small>Choose a campaign duration.</small></div><div class="feature"><b>Status updates</b><br><small>Follow your campaign.</small></div></div></section><aside class="panel"><h2>Campaign packages</h2><div class="price"><span>1 day</span><b>₦5,000</b></div><div class="price"><span>2 days</span><b>₦7,000</b></div><div class="price"><span>3 days</span><b>₦10,000</b></div><div class="price"><span>7 days</span><b>₦15,000</b></div></aside></div></section>
+<section id="auth" class="form-wrap hidden"><div class="panel"><button class="outline" onclick="showHome()">← Back</button><h2 id="authTitle">Create your account</h2><p class="muted">Access your Adsmanager workspace.</p><div class="tabs"><button id="rt" class="active" onclick="showAuth('register')">Register</button><button id="lt" onclick="showAuth('login')">Sign in</button></div><form id="authForm"><div id="nameField"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Your full name"></div><label for="email">Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"><label for="password">Password</label><div class="pw"><input id="password" type="password" required minlength="8" placeholder="At least 8 characters"><button type="button" id="toggle" onclick="togglePw()" aria-label="Show password" aria-pressed="false">Show</button></div><button class="primary" id="submit" style="width:100%;margin-top:18px">Create account</button><div id="msg" aria-live="polite"></div></form></div></section>
+<section id="account" class="form-wrap hidden"><div class="panel"><h2>You're signed in</h2><p id="accountEmail" class="muted"></p><p class="notice">Your customer account is connected. Campaign creation and payments are the next development stage.</p><button id="signOut" class="outline">Sign out</button></div></section></main><footer>© 2026 Adsmanager</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL="https://vqedwftmtcgbffgjwgsh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_zUC5DberyhMLMI1IGFc0MA_7WrZpDup";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);let mode='register';
+function showAuth(m){mode=m;$('home').classList.add('hidden');$('account').classList.add('hidden');$('auth').classList.remove('hidden');let r=m==='register';$('authTitle').textContent=r?'Create your account':'Welcome back';$('nameField').classList.toggle('hidden',!r);$('fullName').required=r;$('password').type='password';$('password').autocomplete=r?'new-password':'current-password';$('toggle').textContent='Show';$('toggle').setAttribute('aria-label','Show password');$('toggle').setAttribute('aria-pressed','false');$('submit').textContent=r?'Create account':'Sign in';$('rt').classList.toggle('active',r);$('lt').classList.toggle('active',!r);$('msg').textContent='';$('msg').className='';}
+function showHome(){$('auth').classList.add('hidden');$('account').classList.add('hidden');$('home').classList.remove('hidden')}
+function togglePw(){let v=$('password').type==='password';$('password').type=v?'text':'password';$('toggle').textContent=v?'Hide':'Show';$('toggle').setAttribute('aria-label',v?'Hide password':'Show password');$('toggle').setAttribute('aria-pressed',String(v))}
+function message(t,c){$('msg').textContent=t;$('msg').className='msg '+c}
+function signedIn(user){$('home').classList.add('hidden');$('auth').classList.add('hidden');$('account').classList.remove('hidden');$('accountEmail').textContent=user.email||''}
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();$('submit').disabled=true;try{let email=$('email').value.trim(),password=$('password').value;if(mode==='register'){let {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim()},emailRedirectTo:location.origin}});if(error)throw error;if(data.session)signedIn(data.user);else message('Account created. Check your email for the confirmation link, then return here to sign in.','success')}else{let {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;signedIn(data.user)}}catch(e){message(e.message||'Unable to complete the request. Try again.','error')}finally{$('submit').disabled=false;$('submit').textContent=mode==='register'?'Create account':'Sign in'}});
+$('signOut').addEventListener('click',async()=>{let {error}=await sb.auth.signOut();if(error)alert(error.message);else showHome()});
+sb.auth.getSession().then(({data})=>{if(data.session)signedIn(data.session.user)});sb.auth.onAuthStateChange((_e,s)=>{if(s)signedIn(s.user)});
 </script></body></html>
